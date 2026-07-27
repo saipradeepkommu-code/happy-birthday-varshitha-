@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Varshitha 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: #090014;
+    color: white;
+    text-align: center;
+    user-select: none;
+    touch-action: none;
+}
+
+.screen {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.active {
+    display: flex;
+}
+
+/* QR / START */
+
+#qrScreen {
+    background: radial-gradient(circle, #4b0878, #10001c);
+}
+
+#qrScreen h1 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.qrBox {
+    width: 220px;
+    height: 220px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 22px;
+}
+
+.startButton {
+    margin-top: 30px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 40px;
+    background: #ff42d0;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* STARS */
+
+.star {
+    position: absolute;
+    font-size: 30px;
+    animation: sparkle 1s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(.5) rotate(0deg);
+        opacity: .3;
+    }
+
+    to {
+        transform: scale(1.4) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+/* BALLOONS */
+
+.balloon {
+    position: absolute;
+    bottom: -120px;
+    font-size: 65px;
+    animation: balloonUp 5s linear forwards;
+}
+
+@keyframes balloonUp {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+/* CAKE */
+
+#cakeScreen {
+    background: radial-gradient(circle, #650a86, #15001f);
+}
+
+.cakeTitle {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.cake {
+    font-size: 150px;
+    position: relative;
+    z-index: 5;
+}
+
+.candles {
+    font-size: 45px;
+    margin-top: -120px;
+    margin-bottom: 70px;
+    z-index: 10;
+}
+
+#blowMessage {
+    font-size: 20px;
+    max-width: 90%;
+}
+
+#micStatus {
+    margin-top: 12px;
+    font-size: 15px;
+    opacity: .8;
+}
+
+/* CUT SCREEN */
+
+#cutScreen {
+    background: radial-gradient(circle, #720b91, #13001d);
+}
+
+#cutScreen h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.cutCake {
+    font-size: 160px;
+    position: relative;
+}
+
+.knife {
+    position: absolute;
+    font-size: 70px;
+    left: 20%;
+    top: 50%;
+    transition: transform .8s ease;
+    z-index: 20;
+}
+
+.cutMessage {
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+/* FINAL */
+
+#finalScreen {
+    background: radial-gradient(circle, #a400a8, #25002f);
+}
+
+.finalTitle {
+    font-size: 45px;
+    line-height: 1.3;
+    animation: finalGlow 1s infinite alternate;
+    z-index: 10;
+}
+
+.finalSub {
+    font-size: 22px;
+    margin-top: 20px;
+    z-index: 10;
+}
+
+@keyframes finalGlow {
+    from {
+        transform: scale(.9);
+        text-shadow: 0 0 10px white;
+    }
+
+    to {
+        transform: scale(1.1);
+        text-shadow:
+        0 0 10px white,
+        0 0 30px #ff4fd8,
+        0 0 60px #ff4fd8;
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: absolute;
+    top: -50px;
+    font-size: 35px;
+    animation: confettiFall 4s linear infinite;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@media(max-width:500px) {
+
+    .finalTitle {
+        font-size: 34px;
+    }
+
+    .cake {
+        font-size: 125px;
+    }
+
+    .cutCake {
+        font-size: 130px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- SCREEN 1 -->
+<!-- ========================= -->
+
+<div id="qrScreen" class="screen active">
+
+    <h1>🎁 Birthday Surprise 🎁</h1>
+
+    <div class="qrBox">
+        QR CODE
+    </div>
+
+    <p style="margin-top:20px;">
+        Scan the QR Code to open the surprise
+    </p>
+
+    <button class="startButton" onclick="startBirthday()">
+        START SURPRISE 🎉
+    </button>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- SCREEN 2 -->
+<!-- ========================= -->
+
+<div id="cakeScreen" class="screen">
+
+    <!-- Stars -->
+
+    <span class="star" style="top:8%;left:8%;">⭐</span>
+    <span class="star" style="top:15%;left:30%;">✨</span>
+    <span class="star" style="top:8%;right:10%;">⭐</span>
+    <span class="star" style="top:30%;right:25%;">✨</span>
+    <span class="star" style="bottom:15%;left:15%;">⭐</span>
+    <span class="star" style="bottom:20%;right:15%;">✨</span>
+
+    <h1 class="cakeTitle">
+        🎉 Surprise Varshitha! 🎉
+    </h1>
+
+    <!-- Balloons will appear here -->
+
+    <div id="balloons"></div>
+
+    <!-- Cake -->
+
+    <div class="cake">
+        🎂
+    </div>
+
+    <!-- Candles -->
+
+    <div id="candles" class="candles">
+        🕯️🔥 🕯️🔥 🕯️🔥
+    </div>
+
+    <p id="blowMessage">
+        💨 Blow into your microphone to blow out the candles!
+    </p>
+
+    <p id="micStatus">
+        Microphone is starting...
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- SCREEN 3 -->
+<!-- ========================= -->
+
+<div id="cutScreen" class="screen">
+
+    <h1>
+        🎂 Now Cut the Cake! 🎂
+    </h1>
+
+    <div id="cutCake" class="cutCake">
+        🎂
+    </div>
+
+    <div id="knife" class="knife">
+        🔪
+    </div>
+
+    <p class="cutMessage">
+        👆 Swipe your finger across the cake
+    </p>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- SCREEN 4 -->
+<!-- ========================= -->
+
+<div id="finalScreen" class="screen">
+
+    <!-- Confetti -->
+
+    <span class="confetti" style="left:5%;animation-delay:0s;">🎉</span>
+    <span class="confetti" style="left:20%;animation-delay:1s;">✨</span>
+    <span class="confetti" style="left:40%;animation-delay:.5s;">🎊</span>
+    <span class="confetti" style="left:60%;animation-delay:1.5s;">⭐</span>
+    <span class="confetti" style="left:80%;animation-delay:.3s;">🎉</span>
+    <span class="confetti" style="left:95%;animation-delay:1.2s;">✨</span>
+
+    <div class="finalTitle">
+        🎉 Happy Birthday<br>
+        Varshitha 🎂
+    </div>
+
+    <div class="finalSub">
+        💖 Have a Beautiful Day! 💖
+    </div>
+
+</div>
+
+
+<script>
+
+/* ========================= */
+/* VARIABLES */
+/* ========================= */
+
+let candleBlown = false;
+let startX = 0;
+let audioContext;
+
+
+/* ========================= */
+/* START BIRTHDAY */
+/* ========================= */
+
+function startBirthday() {
+
+    document
+    .getElementById("qrScreen")
+    .classList
+    .remove("active");
+
+    document
+    .getElementById("cakeScreen")
+    .classList
+    .add("active");
+
+    createBalloons();
+
+    // Start birthday tune
+    playBirthdayTune();
+
+    // Start microphone
+    startMicrophone();
+
+}
+
+
+/* ========================= */
+/* BALLOONS */
+/* ========================= */
+
+function createBalloons() {
+
+    const balloonCount = 8;
+
+    for(let i = 0; i < balloonCount; i++) {
+
+        let balloon =
+        document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.innerText = "🎈";
+
+        balloon.style.left =
+        (5 + i * 12) + "%";
+
+        balloon.style.animationDelay =
+        (i * 0.3) + "s";
+
+        document
+        .getElementById("balloons")
+        .appendChild(balloon);
+
+    }
+
+}
+
+
+/* ========================= */
+/* HAPPY BIRTHDAY TUNE */
+/* ========================= */
+
+function playBirthdayTune() {
+
+    try {
+
+        audioContext =
+        new (window.AudioContext ||
+        window.webkitAudioContext)();
+
+        let notes = [
+
+            264, 264, 297, 264,
+            352, 330,
+
+            264, 264, 297, 264,
+            396, 352
+
+        ];
+
+        let time = audioContext.currentTime;
+
+        notes.forEach(function(note, index) {
+
+            let oscillator =
+            audioContext.createOscillator();
+
+            let gain =
+            audioContext.createGain();
+
+            oscillator.frequency.value =
+            note;
+
+            oscillator.type =
+            "sine";
+
+            gain.gain.setValueAtTime(
+                0.15,
+                time + index * 0.35
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                time + index * 0.35 + 0.3
+            );
+
+            oscillator.connect(gain);
+
+            gain.connect(
+                audioContext.destination
+            );
+
+            oscillator.start(
+                time + index * 0.35
+            );
+
+            oscillator.stop(
+                time + index * 0.35 + 0.3
+            );
+
+        });
+
+    } catch(error) {
+
+        console.log(
+            "Birthday tune could not start."
+        );
+
+    }
+
+}
+
+
+/* ========================= */
+/* MICROPHONE BLOW DETECTION */
+/* ========================= */
+
+async function startMicrophone() {
+
+    try {
+
+        const stream =
+        await navigator.mediaDevices
+        .getUserMedia({
+            audio: true
+        });
+
+        document
+        .getElementById("micStatus")
+        .innerText =
+        "🎤 Microphone ready! Now blow!";
+
+        const context =
+        new AudioContext();
+
+        const microphone =
+        context.createMediaStreamSource(stream);
+
+        const analyser =
+        context.createAnalyser();
+
+        analyser.fftSize =
+        256;
+
+        microphone.connect(analyser);
+
+        let data =
+        new Uint8Array(
+            analyser.frequencyBinCount
+        );
+
+        function detectBlow() {
+
+            analyser
+            .getByteFrequencyData(data);
+
+            let total = 0;
+
+            for(let i = 0;
+                i < data.length;
+                i++) {
+
+                total += data[i];
+
+            }
+
+            let volume =
+            total / data.length;
+
+            /*
+            Blow detection
+            */
+
+            if(
+                volume > 45 &&
+                !candleBlown
+            ) {
+
+                blowCandles();
+
+            }
+
+            if(!candleBlown) {
+
+                requestAnimationFrame(
+                    detectBlow
+                );
+
+            }
+
+        }
+
+        detectBlow();
+
+    }
+
+    catch(error) {
+
+        document
+        .getElementById("micStatus")
+        .innerText =
+        "Microphone permission denied.";
+
+        document
+        .getElementById("blowMessage")
+        .innerText =
+        "Please allow microphone permission and blow again.";
+
+    }
+
+}
+
+
+/* ========================= */
+/* BLOW CANDLES */
+/* ========================= */
+
+function blowCandles() {
+
+    if(candleBlown)
+    return;
+
+    candleBlown = true;
+
+    document
+    .getElementById("candles")
+    .innerHTML =
+    "🕯️💨 🕯️💨 🕯️💨";
+
+    document
+    .getElementById("blowMessage")
+    .innerText =
+    "🎉 Great! You blew out the candles!";
+
+    setTimeout(function() {
+
+        document
+        .getElementById("cakeScreen")
+        .classList
+        .remove("active");
+
+        document
+        .getElementById("cutScreen")
+        .classList
+        .add("active");
+
+    }, 1500);
+
+}
+
+
+/* ========================= */
+/* CAKE SWIPE CUTTING */
+/* ========================= */
+
+document
+.addEventListener(
+"touchstart",
+function(event) {
+
+    if(
+        !document
+        .getElementById("cutScreen")
+        .classList
+        .contains("active")
+    )
+    return;
+
+    startX =
+    event.touches[0].clientX;
+
+}
+);
+
+
+document
+.addEventListener(
+"touchend",
+function(event) {
+
+    if(
+        !document
+        .getElementById("cutScreen")
+        .classList
+        .contains("active")
+    )
+    return;
+
+    let endX =
+    event.changedTouches[0].clientX;
+
+    let distance =
+    endX - startX;
+
+    if(distance > 80) {
+
+        cutCake();
+
+    }
+
+}
+);
+
+
+/* ========================= */
+/* CUT CAKE */
+/* ========================= */
+
+function cutCake() {
+
+    document
+    .getElementById("knife")
+    .style.transform =
+    "translateX(250px) rotate(-25deg)";
+
+    document
+    .getElementById("cutCake")
+    .innerText =
+    "🍰";
+
+    document
+    .querySelector(".cutMessage")
+    .innerText =
+    "🎉 Cake Cut Successfully! 🎉";
+
+    setTimeout(function() {
+
+        document
+        .getElementById("cutScreen")
+        .classList
+        .remove("active");
+
+        document
+        .getElementById("finalScreen")
+        .classList
+        .add("active");
+
+    }, 1500);
+
+}
+
+</script>
+
+</body>
+      </html>
